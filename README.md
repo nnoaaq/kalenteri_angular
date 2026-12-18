@@ -1,1 +1,22 @@
 # KalenteriAngular
+
+- /app
+  - /components
+    - LoginComponent
+    - NotificationComponent
+    - FormComponent
+    - WorkdaysComponent
+  - /services
+    - AuthService
+    - NotificationService
+    - PdfService
+    - WorkdayStorage
+- /server
+  - /clients
+    - DynamoDB
+    - Google
+  - /routes
+    - Auth
+      - /api/auth/session
+      - /api/auth/url
+      - /api/auth/callback

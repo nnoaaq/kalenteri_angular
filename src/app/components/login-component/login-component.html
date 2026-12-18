@@ -1,0 +1,66 @@
+<div
+  class="flex justify-between items-center border border-border p-2 rounded-xl shadow-lg shadow-background"
+>
+  @if (authService.isAuthenticated()) {
+    <span class="flex gap-2">
+      <p>Yhteys Googleen muodostettu</p>
+
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        class="lucide lucide-circle-check preview-icon text-success"
+      >
+        <circle cx="12" cy="12" r="10" />
+        <path d="m16 9-5.5 5.5L8 12" />
+      </svg>
+    </span>
+  } @else {
+    <span class="flex gap-2"
+      ><p>Ei yhteyttä Googleen</p>
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        class="lucide lucide-circle-x preview-icon text-error"
+      >
+        <circle cx="12" cy="12" r="10" />
+        <path d="m15 9-6 6" />
+        <path d="m9 9 6 6" /></svg
+    ></span>
+    <button
+      class="flex gap-1 items-center bg-highlight/40 hover:bg-highlight/20 transition cursor-pointer p-2 rounded-xl"
+      (click)="authService.authenticate()"
+    >
+      Tunnistaudu
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        class="lucide lucide-square-arrow-up-right-enter preview-icon"
+      >
+        <path d="M13 17v-6H7" />
+        <path d="M3 15.33V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8.67" />
+        <path d="m4 20 9-9" />
+      </svg>
+    </button>
+  }
+</div>
