@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { AuthService } from '../../services/auth-service';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 
@@ -11,4 +11,13 @@ import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 export class LoginComponent {
   // HAETAAN SISÄÄNKIRJAUTUMIS-SERVICE
   authService = inject(AuthService);
+  // PAINIKKEEN TILA
+  verifyButtonIsClicked = signal(false);
+  // PAINIKKEEN PAINALLUS
+  handleVerifyButtonClick() {
+    // ASETETAAN PAINIKE DISABLED
+    this.verifyButtonIsClicked.set(true);
+    // HAETAAN JA SIIRRYTÄÄN AUTH-URLIIN
+    this.authService.authenticate();
+  }
 }

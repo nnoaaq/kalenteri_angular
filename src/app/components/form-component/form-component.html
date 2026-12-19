@@ -1,1 +1,48 @@
-<p>form-component works!</p>
+<div class="flex flex-col gap-4 p-2">
+  <form (submit)="onSubmit($event)">
+    <div class="flex flex-col">
+      <label for="pdf" class="italic">Valitse työvuorolista</label>
+      <input
+        (change)="onFileChange($event)"
+        type="file"
+        name="pdf"
+        id="pdf"
+        class="p-2 border border-border rounded-xl shadow-xl cursor-pointer hover:bg-background/50 transition"
+      />
+    </div>
+    <div class="flex flex-col">
+      <label for="calendarId" class="italic">Valitse kalenteri</label>
+      <select
+        (change)="onCalendarChange($event)"
+        id="calendarId"
+        class="p-2 border border-border rounded-xl shadow-xl cursor-pointer hover:bg-background/50 transition"
+      >
+        <option value="">Ei valittua kalenteria.</option>
+        <option value="ok">ok</option>
+      </select>
+    </div>
+    <button
+      [disabled]="formIsSubmitted()"
+      class="flex p-2 mt-5 border border-highlight/30 w-full rounded-xl bg-highlight/20 flex justify-between cursor-pointer hover:bg-highlight/10 transition disabled:bg-highlight/10 disabled:text-foreground/50 disabled:cursor-not-allowed"
+    >
+      Tallenna työvuorot
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        class="lucide lucide-send-horizontal preview-icon"
+      >
+        <path d="M22 12H6" />
+        <path
+          d="M3.1 5.43a1 1 0 0 1 1.28-1.35l17 7a1 1 0 0 1 0 1.84l-17 7a1 1 0 0 1-1.28-1.35l2.5-5.28a3 3 0 0 0 0-2.58z"
+        />
+      </svg>
+    </button>
+  </form>
+</div>

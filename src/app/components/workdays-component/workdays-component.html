@@ -1,1 +1,71 @@
-<p>workdays-component works!</p>
+<div class="overflow-x-auto">
+  <div class="grid grid-cols-7 gap-2 max-h-[70vh] overflow-y-auto pr-2 min-w-300">
+    @for (workday of workdays(); track workday.day) {
+      <div class="border border-border rounded-xl w-full max-w-40 text-center flex gap-2">
+        <div class="flex items-center border-r border-border bg-highlight/10 p-2">
+          <p class="[writing-mode:vertical-rl] rotate-180">{{ workday.day }}</p>
+        </div>
+        <div class="flex flex-col gap-2 pb-2">
+          <div class="border-b border-border p-2">
+            <p class="text-center">{{ workday.summary }}</p>
+            <p class="text-xs text-center">{{ workday.identifier }}</p>
+          </div>
+
+          <div class="flex flex-col gap-5">
+            @if (workday.times.start && workday.times.end) {
+              <div class="flex flex-col items-center">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="lucide lucide-clock preview-icon"
+                >
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M12 6v6l4 2" />
+                </svg>
+                <p>
+                  {{ convertIsoTimeToHour(workday.times.start) }} -
+                  {{ convertIsoTimeToHour(workday.times.end) }}
+                </p>
+                <p>({{ calculateTimeDifference(workday.times.start, workday.times.end) }} h)</p>
+              </div>
+            }
+            @if (workday.lunchBreak; as lunchBreak) {
+              @if (lunchBreak.start && lunchBreak.end) {
+                <div class="flex flex-col items-center">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="lucide lucide-utensils preview-icon"
+                  >
+                    <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" />
+                    <path d="M7 2v20" />
+                    <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2zm0 0v7" />
+                  </svg>
+                  <p>
+                    {{ convertIsoTimeToHour(lunchBreak.start) }} -
+                    {{ convertIsoTimeToHour(lunchBreak.end) }}
+                  </p>
+                  <p>({{ calculateTimeDifference(lunchBreak.start, lunchBreak.end) }} min)</p>
+                </div>
+              }
+            }
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</div>
